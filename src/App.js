@@ -26,9 +26,25 @@ function App() {
   const [task, dispatch] = useReducer(
     reducer, JSON.parse(localStorage.getItem("tasks")) || []
   );
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
 
   return (
-   <></>
+   <div>
+      <Creating dispatch={dispatch} />
+      {tasks.map((itam) => (
+        <div key={item.id}>
+          <h3>{item.text}</h3>
+          <p>{item.subTask}</p>
+          <p>{item.timer}</p>
+          <p>{item.date}</p>
+      <Complete item={item} dispatch={dispatch}/>
+      <Editing item={item}  dispatch={dispatch}/>
+      <Delete item={item} dispatch={dispatch}/>
+        </div>
+      ))}
+   </div>
   );
 }
 
