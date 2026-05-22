@@ -5,7 +5,6 @@ function Creating({
   editTask,
   setEditTask,
   editText,
-  setEditText,
 }){
   const [task, setTask] = useState("");
     useEffect(() => {if (editTask) {
@@ -43,7 +42,7 @@ function Creating({
   return (
     <div className="creating">
         <h1> Welcome to TO-DO APP</h1>
-        <textarea type="text" placeholder="Enter task here..." value={task}onChange={(e) =>
+        <textarea placeholder="Enter task here..." value={task}onChange={(e) =>
           setTask(e.target.value) }/>
         <button onClick={addTask}>
             {editTask ? "Update" : "Add"}

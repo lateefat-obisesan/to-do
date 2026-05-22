@@ -69,7 +69,6 @@ function App() {
               {item.showMenu && (<div className="dropdown">
               <Editing item={item} setEditTask={setEditTask}setEditText={setEditText}/>
               <Delete item={item} dispatch={dispatch}/>
-              <button>hiii</button>
               </div>)}
               </div>
           </div>
