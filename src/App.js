@@ -17,16 +17,20 @@ const reducer = (state, action) => {
       return state.map((task) =>
       task.id ===action.payload ? { ...task, completed: !task.completed,} : task);
     case "EDIT-TASK": 
-      return state.map((task) => task.id === action.payload.id ? { ...task, text: action.payload.text,
-        date: new Date().toLocaleDateString(),
-      } : task);
+      return state.map((task) => task.id === action.payload.id 
+        ? {...task,
+            text: action.payload.text,
+            date: action.payload.date,
+            time: action.payload.time
+          } : task );
     case "IMPORTANT-TASK":
       return state.map((task) => task.id === action.payload ? {...task,
           important: !task.important}: task);
     case "SHOW-MENU":
       return state.map((task) => task.id === action.payload ? {...task,
         showMenu: !task.showMenu }: task);
-    default: return state;
+    default: 
+      return state;
   }
 };
 
@@ -59,10 +63,6 @@ function App() {
           </div>
           <div className="task-bottom">
             <p>{item.date}</p>
-            {/* <div className="icons">
-              <Editing   item={item} setEditTask={setEditTask} setEditText={setEditText}/>
-              <Delete item={item} dispatch={dispatch} />
-            </div> */}
             <div className="icons">
               <FaChevronDown onClick={() => dispatch({type: "SHOW-MENU", payload: item.id})
                }/>
@@ -78,7 +78,7 @@ function App() {
           )}
         </div>
       ))}
-     </div>
+    </div>
     </div>
   </div>
   );

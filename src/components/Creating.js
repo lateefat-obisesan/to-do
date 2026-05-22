@@ -24,7 +24,7 @@ function Creating({
     });
     
     setEditTask(null);} else {
-      const taskLines = task .split("\n").filter( (line) => line.trim() !== "");
+      const taskLines = task.split("\n").filter( (line) => line.trim() !== "");
       taskLines.forEach((singleTask) => {
         const newTask = {id: Date.now() + Math.random(),
           text: singleTask, completed: false,important: false, 
@@ -34,8 +34,8 @@ function Creating({
             hour: "2-digit",minute: "2-digit",
           }),
         };
-      dispatch({type: "ADD-TASK",payload: newTask});
-    });
+    dispatch({type: "ADD-TASK",payload: newTask,});
+      });
     }
   setTask("");
   };
