@@ -37,7 +37,7 @@ function App() {
     <div className="app">
     <div className="quote-section">
       <h2>Quote</h2>
-      <p>Action destroys procrastination.Act now.</p>
+      <p>Action destroys procrastination. Act now.</p>
     </div>
     <div className="main-section">
       <Creating dispatch={dispatch} />
@@ -46,7 +46,7 @@ function App() {
           : "task" }key={item.id} >
         <div className="task-top">
           <Completed item={item} dispatch={dispatch}/>
-          <p>{item.text}</p>
+          <p>{item.text} {item.time}</p>
           </div>
           <div className="task-bottom">
             <p>{item.date}</p>
@@ -56,7 +56,7 @@ function App() {
             </div>
           </div>
           {item.important && (
-            <h3>❗ Important</h3>
+            <h3>❗</h3>
           )}
           </div>
 

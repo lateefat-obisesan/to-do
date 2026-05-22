@@ -3,7 +3,9 @@ import { useState } from "react";
 function Creating({ dispatch }) {
     const [task, setTask] = useState("");
     const addTask = () => { if (task === "") return;
-    const newTask = { id: Date.now(), text: task, completed: false, date: new Date().toLocaleString()};
+    const newTask = { id: Date.now(), text: task, completed: false,
+        important: false,  showOptions: false, date: new Date().toLocaleString()
+    };
 
     dispatch({ type: "ADD-TASK", payload: newTask,});
     

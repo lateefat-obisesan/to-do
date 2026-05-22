@@ -17,7 +17,7 @@ function Editing({
     <div>
         <FaExclamation onClick={() => dispatch({ type: "IMPORTANT-TASK", payload: item.id })
         }/>
-        {editing ? ( <div> <textarea value={newText} onChange={(e) => setNewText(e.target.value) }/>
+        {editing ? ( <div> <input value={newText} onChange={(e) => setNewText(e.target.value) }/>
         <button onClick={saveEdit}> Update</button>
         </div> 
         ) : (
