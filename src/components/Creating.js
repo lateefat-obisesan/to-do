@@ -1,22 +1,54 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-function Creating({ dispatch }) {
+function Creating({
+  dispatch,
+  editTask,
+  setEditTask,
+  editText,
+  setEditText,
+}){
     const [task, setTask] = useState("");
-    const addTask = () => { if (task === "") return;
-    const newTask = { id: Date.now(), text: task, completed: false,
-        important: false,  showOptions: false, date: new Date().toLocaleString()
-    };
+    useEffect(() => {if (editTask) {
+      setTask(editText);
+    }}, [editTask, editText]);
 
-    dispatch({ type: "ADD-TASK", payload: newTask,});
-    
-    setTask("");
+    const addTask = () => {if (task === "") return;
+        if (editTask) {dispatch({type: "EDIT-TASK",
+            payload: {id: editTask.id, text: task,
+                date:new Date().toLocaleDateString(),
+                time:new Date().toLocaleTimeString([],{
+                hour: "2-digit",
+                minute: "2-digit",
+              } ),
+            },
+        });
+        setEditTask(null);
+        } else {
+
+    const taskLines = task.split("\n").filter((line) => line.trim() !== "");
+    taskLines.forEach((singleTask) => {
+
+    const newTask = {id: Date.now() + Math.random(), text: singleTask,completed: false,
+      important: false, showMenu: false, timer: "",
+      date:new Date().toLocaleDateString(),  
+      time: new Date().toLocaleTimeString([],{
+          hour: "2-digit",
+          minute: "2-digit",
+        } //slice(0, 5) is not reliable.
+      ),
     };
+    dispatch({type: "ADD-TASK", payload: newTask, });
+    });
+  };
 
   return (
     <div className="creating">
-        <h1>Welcome to TO-DO APP</h1>
-        <input type="text" placeholder="Enter task here..." value={task} onChange={(e) => setTask(e.target.value) }/>
-        <button onClick={addTask}> Add</button>
+        <h1> Welcome to TO-DO APP</h1>
+        <textarea type="text" placeholder="Enter task here..." value={task}onChange={(e) =>
+          setTask(e.target.value) }/>
+        <button onClick={addTask}>
+            {editTask ? "Update" : "Add"}
+        </button>
     </div>
   );
 }

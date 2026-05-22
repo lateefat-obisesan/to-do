@@ -1,30 +1,16 @@
-import { useState } from "react";
-import { FaEdit,  FaExclamation } from "react-icons/fa";
+import {FaEdit, FaExclamation} from "react-icons/fa";
 
-function Editing({
-  item,dispatch,
-}) {
-
-  const [editing, setEditing] = useState(false);
-
-  const [newText, setNewText] = useState(item.text);
-
-  const saveEdit = () => { dispatch({type: "EDIT-TASK", payload: { id: item.id, text: newText,}, });
-    setEditing(false);
-  };
-
-  return (
-    <div>
-        <FaExclamation onClick={() => dispatch({ type: "IMPORTANT-TASK", payload: item.id })
-        }/>
-        {editing ? ( <div> <input value={newText} onChange={(e) => setNewText(e.target.value) }/>
-        <button onClick={saveEdit}> Update</button>
-        </div> 
-        ) : (
-        <FaEdit onClick={() => setEditing(true)}/>
-        )}
-    </div>
-  );
+function Editing({item, setEditTask, setEditText,}) {
+    const startEdit = () => {setEditTask(item);
+         setEditText(item.text);
+        };
+    
+    return (
+        <div>
+            <FaExclamation />
+            <FaEdit onClick={startEdit} />
+        </div>
+    );
 }
 
 export default Editing;
