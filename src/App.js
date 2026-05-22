@@ -31,20 +31,36 @@ function App() {
   }, [tasks]);
 
   return (
-   <div>
+    <div className="app">
+    <div className="quote-section">
+      <h2>Quote</h2>
+      <p>Action destroys procrastination.Act now.</p>
+    </div>
+    <div className="main-section">
       <Creating dispatch={dispatch} />
-      {tasks.map((item) => (
-        <div key={item.id}>
-          <h3>{item.text}</h3>
-          <p>{item.subTask}</p>
-          <p>{item.timer}</p>
-          <p>{item.date}</p>
-      <Completed item={item} dispatch={dispatch}/>
-      <Editing item={item}  dispatch={dispatch}/>
-      <Delete item={item} dispatch={dispatch}/>
-        </div>
-      ))}
-   </div>
+      <div className="task-container">
+        {tasks.map((item) => (<div className={item.completed ? "task completed-task"
+          : "task" }key={item.id} >
+        <div className="task-top">
+          <Completed item={item} dispatch={dispatch}/>
+          <p>{item.text}</p>
+          </div>
+          <div className="task-bottom">
+            <p>{item.date}</p>
+            <div className="icons">
+              <Editing item={item} dispatch={dispatch}/>
+              <Delete item={item} dispatch={dispatch} />
+            </div>
+          </div>
+          {item.important && (
+            <h3>❗ Important</h3>
+          )}
+          </div>
+
+        ))}
+      </div>
+    </div>
+  </div>
   );
 }
 

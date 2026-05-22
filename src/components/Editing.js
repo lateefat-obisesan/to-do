@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaEdit } from "react-icons/fa";
+import { FaEdit,  FaExclamation } from "react-icons/fa";
 
 function Editing({
   item,dispatch,
