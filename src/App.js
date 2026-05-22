@@ -23,7 +23,10 @@ const reducer = (state, action) => {
     case "IMPORTANT-TASK":
       return state.map((task) => task.id === action.payload ? {...task,
           important: !task.important}: task);
-      default: return state;
+    case "SHOW-MENU":
+      return state.map((task) => task.id === action.payload ? {...task,
+        showMenu: !task.showMenu }: task);
+    default: return state;
   }
 };
 
@@ -56,18 +59,26 @@ function App() {
           </div>
           <div className="task-bottom">
             <p>{item.date}</p>
-            <div className="icons">
+            {/* <div className="icons">
               <Editing   item={item} setEditTask={setEditTask} setEditText={setEditText}/>
               <Delete item={item} dispatch={dispatch} />
-            </div>
+            </div> */}
+            <div className="icons">
+              <FaChevronDown onClick={() => dispatch({type: "SHOW-MENU", payload: item.id})
+               }/>
+              {item.showMenu && (<div className="dropdown">
+              <Editing item={item} setEditTask={setEditTask}setEditText={setEditText}/>
+              <Delete item={item} dispatch={dispatch}/>
+              <button>hiii</button>
+              </div>)}
+              </div>
           </div>
           {item.important && (
             <h3>❗</h3>
           )}
-          </div>
-
-        ))}
-      </div>
+        </div>
+      ))}
+     </div>
     </div>
   </div>
   );
