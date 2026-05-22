@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import Confetti from "react-confetti";
 import { FaCheckCircle } from "react-icons/fa";
-import celebrationSound from "../sound/celebration.mp3";
+import congratulation from "sound/congratulation.mp3";
 
 function Completed({
   item,
@@ -17,7 +17,7 @@ function Completed({
   return (
     <div>
         {showConfetti && <Confetti />}
-        <audio ref={audioRef} src={celebrationSound}/>
+        <audio ref={audioRef} src={congratulation}/>
         <FaCheckCircle onClick={completeTask}/>
         {item.completed && (<h2>Congratulations!</h2> )}
     </div>

@@ -13,7 +13,7 @@ const reducer = (state, action) => {
       return state.filter((task) => task.id !== action.payload);
     case "COMPLETE-TASK" :
       return state.map((task) =>
-      task.id ===action.payload ? { ...task, Completed: !task.Completed,} : task);
+      task.id ===action.payload ? { ...task, completed: !task.completed,} : task);
     case "EDIT-TASK": 
       return state.map((task) => task.id === action.payload.id ? { ...task, text: action.payload.text,
         date: new Date().toLocaleDateString(),
@@ -23,7 +23,7 @@ const reducer = (state, action) => {
 };
 
 function App() {
-  const [task, dispatch] = useReducer(
+  const [tasks, dispatch] = useReducer(
     reducer, JSON.parse(localStorage.getItem("tasks")) || []
   );
   useEffect(() => {
@@ -33,13 +33,13 @@ function App() {
   return (
    <div>
       <Creating dispatch={dispatch} />
-      {tasks.map((itam) => (
+      {tasks.map((item) => (
         <div key={item.id}>
           <h3>{item.text}</h3>
           <p>{item.subTask}</p>
           <p>{item.timer}</p>
           <p>{item.date}</p>
-      <Complete item={item} dispatch={dispatch}/>
+      <Completed item={item} dispatch={dispatch}/>
       <Editing item={item}  dispatch={dispatch}/>
       <Delete item={item} dispatch={dispatch}/>
         </div>
