@@ -59,7 +59,11 @@ function App() {
           : "task" }key={item.id} >
         <div className="task-top">
           <Completed item={item} dispatch={dispatch}/>
-          <p>{item.text} {item.time}</p>
+         <div>{item.text.map((task, index) => (
+            <p key={index}>○ {task}</p> 
+          ))}
+          <p>{item.time}</p>
+          </div>
           </div>
           <div className="task-bottom">
             <p>{item.date}</p>
@@ -67,7 +71,8 @@ function App() {
               <FaChevronDown onClick={() => dispatch({type: "SHOW-MENU", payload: item.id})
                }/>
               {item.showMenu && (<div className="dropdown">
-              <Editing item={item} setEditTask={setEditTask}setEditText={setEditText}/>
+              <Editing item={item} dispatch={dispatch} setEditTask={setEditTask}
+                setEditText={setEditText}/>
               <Delete item={item} dispatch={dispatch}/>
               </div>)}
               </div>

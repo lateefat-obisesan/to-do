@@ -23,7 +23,10 @@ function Completed({
           fontSize: "20px",
         }}
       />
-        {item.completed && (<h2>Congratulations!</h2> )}
+       {item.completed && (<div className="congrats-message">
+          CONGRATULATIONS! 
+        </div>
+        )}
     </div>
   );
 }
