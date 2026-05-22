@@ -23,6 +23,10 @@ const reducer = (state, action) => {
 };
 
 function App() {
+  const [task, dispatch] = useReducer(
+    reducer, JSON.parse(localStorage.getItem("tasks")) || []
+  );
+
   return (
    <></>
   );
