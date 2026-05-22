@@ -18,6 +18,9 @@ const reducer = (state, action) => {
       return state.map((task) => task.id === action.payload.id ? { ...task, text: action.payload.text,
         date: new Date().toLocaleDateString(),
       } : task);
+    case "IMPORTANT-TASK":
+      return state.map((task) => task.id === action.payload ? {...task,
+          important: !task.important}: task);
       default: return state;
   }
 };
