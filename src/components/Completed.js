@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import Confetti from "react-confetti";
 import { FaCheckCircle } from "react-icons/fa";
-import congratulation from "sound/congratulation.mp3";
+import congratulation from "../sound/congratulation.mp3";
 
 function Completed({
   item,

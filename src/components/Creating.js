@@ -17,9 +17,7 @@ function Creating({ dispatch }) {
   return (
     <div className="creating">
         <h1>Welcome to TO-DO APP</h1>
-        <input type="text" placeholder="Enter task" value={task} onChange={(e) => setTask(e.target.value) }/>
-        <input type="text" placeholder="Enter subtask" value={subTask} onChange={(e) => setSubTask(e.target.value)}/>
-        <input type="time" max="02:00" value={timer} onChange={(e) => setTimer(e.target.value)}/>
+        <input type="text" placeholder="Enter task here..." value={task} onChange={(e) => setTask(e.target.value) }/>
         <button onClick={addTask}> Add</button>
     </div>
   );
