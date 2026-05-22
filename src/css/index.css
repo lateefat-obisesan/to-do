@@ -32,3 +32,15 @@ body {
     font-size: 18px;
     line-height: 1.6;
 }
+
+.main-section {
+    flex: 1;
+    padding: 40px;
+}
+
+.creating {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 40px;
+}
