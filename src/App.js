@@ -1,4 +1,4 @@
-import { useReducer, useEffect} from 'react';
+import { useReducer, useEffect, useState} from 'react';
 
 import Creating from './components/Creating';
 import Completed from './components/Completed';
@@ -33,6 +33,9 @@ function App() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }, [tasks]);
 
+  const [editTask, setEditTask] = useState(null);
+  const [editText, setEditText] = useState("");
+
   return (
     <div className="app">
     <div className="quote-section">
@@ -40,7 +43,8 @@ function App() {
       <p>Action destroys procrastination. Act now.</p>
     </div>
     <div className="main-section">
-      <Creating dispatch={dispatch} />
+      <Creating dispatch={dispatch} editTask={editTask} setEditTask={setEditTask}
+        editText={editText} setEditText={setEditText}/>
       <div className="task-container">
         {tasks.map((item) => (<div className={item.completed ? "task completed-task"
           : "task" }key={item.id} >
@@ -51,7 +55,7 @@ function App() {
           <div className="task-bottom">
             <p>{item.date}</p>
             <div className="icons">
-              <Editing item={item} dispatch={dispatch}/>
+              <Editing   item={item} setEditTask={setEditTask} setEditText={setEditText}/>
               <Delete item={item} dispatch={dispatch} />
             </div>
           </div>
