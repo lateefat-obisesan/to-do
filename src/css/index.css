@@ -11,7 +11,7 @@ body {
     min-height: 100vh;
 }
 
-.quote-section{
+.quote-section {
     width: 250px;
     background-color: purple;
     color: #fff;
@@ -23,12 +23,12 @@ body {
     justify-content: center;
 }
 
-.quote-section h2{
+.quote-section h2 {
     font-size: 30px;
     margin-bottom: 20px;
 }
 
-.quote-section p{
+.quote-section p {
     font-size: 18px;
     line-height: 1.6;
 }
@@ -45,31 +45,35 @@ body {
     margin-bottom: 40px;
 }
 
-.creating h1{
+.creating h1 {
     font-size: 40px;
     text-align: center;
     margin-bottom: 10px;
     color: #330849;
 }
 
-.creating textarea{
+.input-box {
+    position: relative;
+    width: 60%;
+    margin: 0 auto;
+}
+
+.creating textarea {
     width: 100%;
     height: 70px;
     padding: 15px;
+    padding-right: 100px;
     border-radius: 10px;
     border: 1px solid lightgray;
     font-size: 16px;
     resize: none;
+    box-sizing: border-box;
 }
 
-.input-box{
-    position: relative;
-}
-
-.input-box button{
+.input-box button {
     position: absolute;
     right: 7px;
-    bottom: 15px;
+    bottom: 16px;
     width: 80px;
     padding: 10px;
     border: none;
@@ -78,47 +82,101 @@ body {
     color: white;
     font-size: 16px;
     cursor: pointer;
-   
 }
 
-.task-container{
+.task-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
 
-.task{
+.task {
     background-color: white;
     border: 1px solid lightgray;
     border-radius: 15px;
     padding: 20px;
-    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
-    gap: 15px;
-}
-
-.completed-task{
-    background-color: #e8ffe8;
-}
-
-.task-top{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.task-bottom{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.icons{
+    gap: 8px;
     position: relative;
 }
 
-.dropdown{
+.completed-task {
+    background-color: #e8ffe8;
+}
+
+.task-top {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.task-line p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.task-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0;
+    padding-top: 4px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.task-datetime {
+    font-size: 11px;
+    color: gray;
+}
+
+.task h3 {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 18px;
+}
+
+.checked {
+    color: green;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.not-checked {
+    color: gray;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.icon-timer {
+    color: steelblue;
+    cursor: pointer;
+    font-size: 18px;
+    display: block;
+}
+
+.icon-edit {
+    color: purple;
+    cursor: pointer;
+    font-size: 18px;
+    display: block;
+}
+
+.editing-icons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.dropdown {
     position: absolute;
     right: 0;
     top: 30px;
@@ -128,24 +186,35 @@ body {
     padding: 10px;
     display: flex;
     gap: 15px;
-    box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 100;
 }
 
-.task h3{
-    color: red;
-    font-size: 25px;
+.icons {
+    position: relative;
+    display: flex;
+    align-items: center;
 }
 
-.congrats-message{
+.editing-icons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.congrats-message {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: rgba(16, 8, 8, 0.1);
-    color: rgb(131, 18, 141);
-    padding: 30px 50px;
-    border-radius: 20px;
-    font-size: 35px;
-    font-weight: 800;
+    background-color: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 55px;
+    font-weight: 900;
     z-index: 999;
+    text-align: center;
+    pointer-events: none;
+    padding: 30px 60px;
+    border-radius: 20px;
+    text-shadow: none;
 }
