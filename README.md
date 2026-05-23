@@ -40,4 +40,4 @@ A TO-DO application built with React. This project replaces state hooks with a p
 * Lateefat Obisesan
 
 ### Live Demo
-Click [**here**](https://lateefat-obisesan.github.io/to-do/) to view the application live
+Click [here]( https://lateefat-obisesan.github.io/to-do/) to view the application live
