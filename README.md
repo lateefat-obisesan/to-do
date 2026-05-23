@@ -1,70 +1,43 @@
-# Getting Started with Create React App
+# React To-Do Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A TO-DO application built with React. This project replaces state hooks with a powerful central **useReducer** engine, persists data seamlessly via **localStorage**, and features an interactive user experience with sound effects and confetti celebrations.
 
-## Available Scripts
+##  Features
+*   **Centralized State (`useReducer`)**: Implements a clean reducer pattern to handle complex task states seamlessly.
+*   **Persistent Storage**: Automatic data persistence using `localStorage` to keep tasks safe across page reloads.
+*   **Modular Component Architecture**: Clean separation of concerns with isolated component files.
+*   **Rich Interactive Experience**:
+    * **Confetti Blast**: Triggered dynamically on task completion.
+    * **Audio Feedback**: Plays a congratulatory audio track upon checking off items.
+    * **Priority Engine**: Mark critical tasks as "Important" with instant visual styling.
+*   **Line-by-Line Task Tracking**: Supports multi-line inputs, allowing you to check off individual lines within a single task block.
+*   **Inline Editing**: Keeps tasks in their original position while updating their time and date tags on modification.
 
-In the project directory, you can run:
+### Technologies Used
+* React
+* JavaScript
+* CSS3
+* React Icons
+* React Confetti
 
-### `npm start`
+### How to Use
+* Enter your tasks into the input box (press enter for multi-line lists)
+* Click the Add button to create the task card
+* Click the menu icon on any task card to edit or delete it
+* Toggle the exclamation icon to mark a task as high-priority
+* Click the check circle icon next to any line to mark it complete
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Concepts Demonstrated
+* useReducer Hooks for state routing
+* useEffect Hooks for automated data persistence
+* useRef Hooks for direct media asset control
+* Conditional layout rendering
+* Event payload broadcasting
+* Array mapping and sub-object updating
+* Component communication via prop forwarding
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Author
+* Lateefat Obisesan
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Live Demo
+Click [**here**](https://lateefat-obisesan.github.io/to-do/) to view the application live
