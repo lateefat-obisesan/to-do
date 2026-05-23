@@ -4,6 +4,7 @@ import Creating from './components/Creating';
 import Completed from './components/Completed';
 import Delete from './components/Delete';
 import Editing from './components/Editing';
+import Confetti from "react-confetti";
 
 const reducer = (state, action) => {
   switch(action.type) {
@@ -41,9 +42,16 @@ function App() {
 
   const [editTask, setEditTask] = useState(null);
   const [editText, setEditText] = useState("");
+  const [showConfetti, setShowConfetti] = useState(false);
+
+  const handleComplete = () => {setShowConfetti(true);
+    setTimeout(() => setShowConfetti(false), 9000);
+  };
 
   return (
     <div className="app">
+      {showConfetti && <Confetti />}
+      {showConfetti && <div className="congrats-message">CONGRATULATIONS!</div>}
       <div className="quote-section">
         <h2>Quote</h2>
         <p>Action destroys procrastination. Act now.</p>
@@ -56,12 +64,13 @@ function App() {
               <div className="task-top">
                 {item.text.map((line, index) => (
                   <div key={index} className="task-line">
-                    <Completed item={item} dispatch={dispatch} lineIndex={index}  />
+                    <Completed item={item} dispatch={dispatch} lineIndex={index} onComplete={handleComplete}/>
                     <p>{line}</p>
                   </div>
                 ))}
               </div>
               <div className="task-bottom">
+                {item.important && <h3>❗</h3>}
                 <span className="task-datetime">{item.date} · {item.time}</span>
                 <div className="icons">
                   <FaChevronDown onClick={() => dispatch({ type: "SHOW-MENU", payload: item.id })} />
@@ -73,7 +82,6 @@ function App() {
                   )}
                 </div>
               </div>
-              {item.important && <h3>❗</h3>}
             </div>
           ))}
         </div>

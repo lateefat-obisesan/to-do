@@ -1,4 +1,4 @@
-import { FaEdit, FaExclamation, FaClock } from "react-icons/fa";
+import { FaEdit, FaExclamation} from "react-icons/fa";
 
 function Editing({ item, dispatch, setEditTask, setEditText }) {
   const startEdit = () => {
@@ -7,10 +7,10 @@ function Editing({ item, dispatch, setEditTask, setEditText }) {
 
   return (
     <div className="editing-icons">
-        <FaClock className="icon-timer" />
         <FaExclamation
             onClick={() => dispatch({ type: "IMPORTANT-TASK", payload: item.id })}
-            style={{ cursor: "pointer" }}
+            className={item.important ? "icon-important-active" : "icon-important"}
+
         />
         <FaEdit onClick={startEdit} className="icon-edit"/>
     </div>

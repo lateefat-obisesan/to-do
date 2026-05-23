@@ -1,5 +1,4 @@
 @charset "utf-8";
-@import './reset.css';
 
 body {
     background-color: #fff;
@@ -139,7 +138,7 @@ body {
 
 .task h3 {
     position: absolute;
-    top: 10px;
+    top: 5px;
     right: 10px;
     font-size: 18px;
 }
@@ -156,17 +155,27 @@ body {
     font-size: 16px;
 }
 
-.icon-timer {
-    color: steelblue;
+.icons {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.icon-delete {
+    color: grey;
     cursor: pointer;
-    font-size: 18px;
+    display: block;
+}
+
+.icon-important-active {
+    color: rgb(135, 40, 23);
+    cursor: pointer;
     display: block;
 }
 
 .icon-edit {
     color: purple;
-    cursor: pointer;
-    font-size: 18px;
+    cursor: pointer;;
     display: block;
 }
 
@@ -190,12 +199,6 @@ body {
     z-index: 100;
 }
 
-.icons {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
 .editing-icons {
     display: flex;
     gap: 10px;
@@ -207,7 +210,7 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: rgba(0, 0, 0, 0.55);
+    background-color: rgba(0, 0, 0, 0.6);
     color: #fff;
     font-size: 55px;
     font-weight: 900;
